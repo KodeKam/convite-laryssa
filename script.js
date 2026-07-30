@@ -4,7 +4,7 @@
   Exemplo para 20 de dezembro de 2026, às 15h:
   const PARTY_DATE = "2026-12-20T15:00:00-03:00";
 */
-const PARTY_DATE = "2026-08-23T15:00:00-03:00";
+const PARTY_DATE = "2026-08-23T15:00:00-04:00";
 
 const elements = {
   days: document.getElementById("days"),
