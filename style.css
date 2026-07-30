@@ -1,0 +1,781 @@
+:root {
+    --blue: #2f6fa8;
+    --blue-dark: #174c7b;
+    --blue-soft: #dcecf7;
+    --gold: #b58a2c;
+    --cream: #fffaf3;
+    --text: #245b89;
+    --shadow: 0 24px 70px rgba(22, 73, 112, 0.22);
+}
+
+/* =========================
+   CONFIGURAÇÕES GERAIS
+========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+
+    color: var(--text);
+    font-family: "Montserrat", sans-serif;
+
+    background-color: #f8f2e9;
+
+    background-image:
+        linear-gradient(
+            rgba(255, 250, 243, 0.16),
+            rgba(255, 250, 243, 0.16)
+        ),
+        url("./fundo-conchas.png");
+
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* =========================
+   ÁREA DA PÁGINA
+========================= */
+
+.page-shell {
+    position: relative;
+    z-index: 1;
+
+    min-height: 100vh;
+
+    display: grid;
+    place-items: center;
+
+    padding: 56px 18px;
+}
+
+/* =========================
+   CARTÃO DO CONVITE
+========================= */
+
+.invitation-card {
+    position: relative;
+
+    width: min(760px, 100%);
+    padding: 58px 64px 48px;
+
+    overflow: hidden;
+
+    text-align: center;
+
+    background: rgba(255, 252, 247, 0.93);
+
+    border: 1px solid rgba(181, 138, 44, 0.52);
+    border-radius: 34px;
+
+    box-shadow: var(--shadow);
+
+    animation: cardIn 1s ease both;
+}
+
+/* Círculos decorativos nas pontas */
+
+.invitation-card::before,
+.invitation-card::after {
+    content: "";
+
+    position: absolute;
+
+    width: 145px;
+    height: 145px;
+
+    border: 1px solid rgba(181, 138, 44, 0.32);
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+.invitation-card::before {
+    top: -78px;
+    left: -76px;
+}
+
+.invitation-card::after {
+    right: -72px;
+    bottom: -78px;
+}
+
+/* Mantém o conteúdo acima das decorações */
+
+.invitation-card > * {
+    position: relative;
+    z-index: 2;
+}
+
+/* =========================
+   TÍTULOS
+========================= */
+
+.eyebrow,
+.section-label {
+    margin: 0;
+
+    color: #8e6720;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(1.2rem, 3vw, 1.65rem);
+    font-weight: 600;
+
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.ornament {
+    margin: 8px 0 6px;
+
+    color: var(--gold);
+    font-size: 1.1rem;
+}
+
+h1 {
+    margin: 2px 0 -14px;
+
+    color: var(--blue);
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(4.2rem, 13vw, 7.9rem);
+    font-weight: 500;
+
+    letter-spacing: 0.035em;
+    line-height: 0.95;
+    text-transform: uppercase;
+
+    text-shadow: 0 2px 0 rgba(255, 255, 255, 0.75);
+}
+
+.faz {
+    margin: 12px 0 -10px;
+
+    color: var(--gold);
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(1.55rem, 4vw, 2.15rem);
+
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+}
+
+.age {
+    margin: 0;
+
+    color: var(--gold);
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(7.6rem, 22vw, 12.5rem);
+    font-weight: 600;
+
+    line-height: 0.82;
+
+    text-shadow:
+        0 0 8px rgba(255, 214, 100, 0.35),
+        0 5px 14px rgba(181, 138, 44, 0.13);
+}
+
+/* =========================
+   SEPARADORES
+========================= */
+
+.divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 14px;
+
+    margin: 28px auto;
+
+    color: var(--gold);
+}
+
+.divider span {
+    width: min(150px, 28%);
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--gold)
+    );
+}
+
+.divider span:last-child {
+    background: linear-gradient(
+        90deg,
+        var(--gold),
+        transparent
+    );
+}
+
+/* =========================
+   TEXTO DO CONVITE
+========================= */
+
+.message {
+    max-width: 590px;
+    margin: 0 auto;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(1.25rem, 3vw, 1.65rem);
+
+    line-height: 1.45;
+}
+
+/* =========================
+   CONTADOR
+========================= */
+
+.countdown-wrap {
+    margin: 36px 0 32px;
+    padding: 24px 20px;
+
+    border-top: 1px solid rgba(181, 138, 44, 0.28);
+    border-bottom: 1px solid rgba(181, 138, 44, 0.28);
+}
+
+.countdown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 10px;
+
+    margin-top: 15px;
+}
+
+.countdown div {
+    padding: 13px 8px 10px;
+
+    background: rgba(220, 236, 247, 0.72);
+
+    border: 1px solid rgba(47, 111, 168, 0.24);
+    border-radius: 16px;
+}
+
+.countdown strong {
+    display: block;
+
+    color: var(--blue-dark);
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(2rem, 6vw, 3rem);
+
+    line-height: 1;
+}
+
+.countdown span {
+    font-size: 0.72rem;
+
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.date-note {
+    margin: 14px 0 0;
+
+    color: #6c7d8c;
+
+    font-size: 0.78rem;
+}
+
+/* =========================
+   INFORMAÇÕES
+========================= */
+
+.details {
+    display: grid;
+    gap: 14px;
+
+    width: min(500px, 100%);
+
+    margin: 0 auto 30px;
+
+    text-align: left;
+}
+
+.detail-item {
+    display: grid;
+    grid-template-columns: 54px 1fr;
+    align-items: center;
+
+    gap: 1px;
+
+    padding: 14px 18px;
+
+    background: rgba(255, 255, 255, 0.58);
+
+    border: 1px solid rgba(181, 138, 44, 0.28);
+    border-radius: 18px;
+}
+
+.icon {
+    color: var(--gold);
+
+    font-size: 2.35rem;
+    line-height: 1;
+
+    text-align: center;
+}
+
+.detail-item h2 {
+    margin: 0;
+
+    color: #9b7121;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 1.55rem;
+
+    text-transform: uppercase;
+}
+
+.detail-item p {
+    margin: 2px 0 0;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 1.35rem;
+}
+
+/* =========================
+   BOTÕES
+========================= */
+
+.actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: 14px;
+
+    margin-top: 10px;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 54px;
+    padding: 14px 18px;
+
+    border-radius: 999px;
+
+    font-size: 0.93rem;
+    font-weight: 600;
+
+    text-align: center;
+    text-decoration: none;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+.button:hover {
+    transform: translateY(-2px);
+}
+
+.button:active {
+    transform: scale(0.98);
+}
+
+.button.primary {
+    color: #ffffff;
+
+    background: linear-gradient(
+        135deg,
+        #2f79b5,
+        #205c90
+    );
+
+    box-shadow: 0 10px 24px rgba(32, 92, 144, 0.25);
+}
+
+.button.primary:hover {
+    box-shadow: 0 12px 28px rgba(32, 92, 144, 0.35);
+}
+
+.button.secondary {
+    color: var(--blue-dark);
+
+    background: rgba(255, 255, 255, 0.72);
+
+    border: 1px solid rgba(47, 111, 168, 0.38);
+}
+
+/* =========================
+   RODAPÉ
+========================= */
+
+.footer-note {
+    margin: 28px 0 0;
+
+    color: #8e6720;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 1.15rem;
+    font-style: italic;
+}
+
+/* =========================
+   BOLHAS
+========================= */
+
+.bubbles {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+}
+
+.bubbles span {
+    position: absolute;
+    bottom: -100px;
+
+    width: 18px;
+    height: 18px;
+
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    border-radius: 50%;
+
+    box-shadow:
+        inset 0 0 6px rgba(78, 142, 190, 0.25);
+
+    animation: rise 13s linear infinite;
+}
+
+.bubbles span:nth-child(1) {
+    left: 8%;
+    animation-delay: 1s;
+}
+
+.bubbles span:nth-child(2) {
+    left: 23%;
+
+    width: 10px;
+    height: 10px;
+
+    animation-delay: 6s;
+}
+
+.bubbles span:nth-child(3) {
+    left: 46%;
+
+    width: 26px;
+    height: 26px;
+
+    animation-delay: 3s;
+}
+
+.bubbles span:nth-child(4) {
+    left: 67%;
+
+    width: 13px;
+    height: 13px;
+
+    animation-delay: 8s;
+}
+
+.bubbles span:nth-child(5) {
+    left: 81%;
+
+    width: 22px;
+    height: 22px;
+
+    animation-delay: 4s;
+}
+
+.bubbles span:nth-child(6) {
+    left: 92%;
+
+    width: 9px;
+    height: 9px;
+
+    animation-delay: 10s;
+}
+
+/* =========================
+   ANIMAÇÕES
+========================= */
+
+@keyframes rise {
+    from {
+        transform: translateY(0) scale(0.8);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.7;
+    }
+
+    to {
+        transform: translateY(-120vh) scale(1.15);
+        opacity: 0;
+    }
+}
+
+@keyframes cardIn {
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(24px)
+            scale(0.985);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+/* =========================
+   TABLETS E CELULARES
+========================= */
+
+@media (max-width: 640px) {
+
+    body {
+        /*
+        No celular, a imagem acompanha a altura do site.
+        O contain mostra as laterais das conchas sem cortá-las.
+        */
+        background-image:
+            linear-gradient(
+                rgba(255, 250, 243, 0.18),
+                rgba(255, 250, 243, 0.18)
+            ),
+            url("./fundo-conchas.png");
+
+        background-size: 100% auto;
+        background-position: center top;
+        background-repeat: repeat-y;
+        background-attachment: scroll;
+    }
+
+    .page-shell {
+        min-height: 100svh;
+
+        padding: 22px 12px;
+    }
+
+    .invitation-card {
+        width: 100%;
+
+        padding: 40px 20px 34px;
+
+        border-radius: 25px;
+
+        background: rgba(255, 252, 247, 0.94);
+
+        box-shadow: 0 15px 38px rgba(22, 73, 112, 0.2);
+    }
+
+    .eyebrow,
+    .section-label {
+        font-size: 1rem;
+    }
+
+    h1 {
+        margin-bottom: -8px;
+
+        font-size: clamp(3.2rem, 16vw, 5.3rem);
+    }
+
+    .faz {
+        font-size: 1.2rem;
+    }
+
+    .age {
+        font-size: clamp(6.7rem, 31vw, 9.5rem);
+    }
+
+    .message {
+        font-size: 1.08rem;
+        line-height: 1.45;
+    }
+
+    .divider {
+        margin: 22px auto;
+    }
+
+    .countdown-wrap {
+        margin: 28px 0 26px;
+        padding: 20px 4px;
+    }
+
+    .countdown {
+        gap: 6px;
+    }
+
+    .countdown div {
+        min-width: 0;
+
+        padding: 11px 3px 9px;
+
+        border-radius: 10px;
+    }
+
+    .countdown strong {
+        font-size: clamp(1.55rem, 8vw, 2.2rem);
+    }
+
+    .countdown span {
+        font-size: 0.55rem;
+    }
+
+    .details {
+        gap: 10px;
+    }
+
+    .detail-item {
+        grid-template-columns: 44px 1fr;
+
+        padding: 12px 14px;
+
+        border-radius: 13px;
+    }
+
+    .icon {
+        font-size: 1.9rem;
+    }
+
+    .detail-item h2 {
+        font-size: 1.25rem;
+    }
+
+    .detail-item p {
+        font-size: 1.08rem;
+    }
+
+    .actions {
+        grid-template-columns: 1fr;
+
+        gap: 10px;
+    }
+
+    .button {
+        width: 100%;
+        min-height: 48px;
+
+        padding: 12px 16px;
+
+        font-size: 0.82rem;
+    }
+
+    .footer-note {
+        margin-top: 22px;
+
+        font-size: 0.95rem;
+    }
+}
+
+/* =========================
+   CELULARES PEQUENOS
+========================= */
+
+@media (max-width: 380px) {
+
+    .page-shell {
+        padding: 12px 7px;
+    }
+
+    .invitation-card {
+        padding:
+            34px
+            14px
+            28px;
+
+        border-radius: 21px;
+    }
+
+    .eyebrow,
+    .section-label {
+        font-size: 0.86rem;
+    }
+
+    h1 {
+        font-size: 3rem;
+    }
+
+    .faz {
+        font-size: 1rem;
+    }
+
+    .age {
+        font-size: 6.2rem;
+    }
+
+    .message {
+        font-size: 0.98rem;
+    }
+
+    .countdown {
+        gap: 4px;
+    }
+
+    .countdown strong {
+        font-size: 1.5rem;
+    }
+
+    .countdown span {
+        font-size: 0.48rem;
+    }
+
+    .detail-item {
+        grid-template-columns: 37px 1fr;
+
+        padding: 10px;
+    }
+
+    .icon {
+        font-size: 1.55rem;
+    }
+
+    .detail-item h2 {
+        font-size: 1.08rem;
+    }
+
+    .detail-item p {
+        font-size: 0.95rem;
+    }
+
+    .button {
+        min-height: 44px;
+
+        font-size: 0.74rem;
+    }
+}
+
+/* =========================
+   ACESSIBILIDADE
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
